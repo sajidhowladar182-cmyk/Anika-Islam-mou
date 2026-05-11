@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <style>
+        body {
+            background-color: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .floating-text {
+            position: absolute;
+            color: rgba(0, 255, 255, 0.8); /* নিয়ন কালার */
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+            white-space: nowrap;
+            font-size: 2rem;
+            animation: move linear infinite;5s
+        }
+
+        @keyframes move {
+            from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            to { transform: translateY(-100vh) scale(1.2); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        const message = "I wanna be yours"; 😔 sorry jan 🙏🏻 so sorry 😔 
+
+        function createText() {
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            el.innerText = message;
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.animationDuration = (Math.random() * 3 + 2) + "s"; // গতি কমবেশি হবে
+            el.style.fontSize = (Math.random() * 20 + 10) + "px";
+            el.style.opacity = Math.random();
+
+            document.body.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, 5000);
+        }
+
+        setInterval(createText, 200); // কতক্ষণ পর পর লেখা আসবে
+    </script>
+</body>
+</html>
